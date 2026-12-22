@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Array Lab</title>
+    <style>
+        body {
+            background: #2457A6;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+            padding: 80px 20px;
+        }
+
+        input, button {
+            padding: 12px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JAVASCRIPT ARRAY LAB</h1>
+
+    <p>Enter something to add to your list.</p>
+
+    <input id="item" type="text" placeholder="Enter an item">
+
+    <button onclick="addItem()">Add</button>
+    <button onclick="removeItem()">Remove Last</button>
+    <button onclick="clearList()">Clear</button>
+
+    <h2 id="list">Your list is empty.</h2>
+
+    <script>
+        let items = [];
+
+        function addItem() {
+            let newItem = document.getElementById("item").value;
+
+            if (newItem !== "") {
+                items.push(newItem);
+                document.getElementById("item").value = "";
+                showItems();
+            }
+        }
+
+        function removeItem() {
+            items.pop();
+            showItems();
+        }
+
+        function clearList() {
+            items = [];
+            showItems();
+        }
+
+        function showItems() {
+            document.getElementById("list").textContent =
+                items.length === 0 ? "Your list is empty." : items.join(", ");
+        }
+    </script>
+
+    <br><br>
+    <a href="../index.html">Back to Portfolio</a>
+
+</body>
+</html>
